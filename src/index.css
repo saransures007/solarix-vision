@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SolarixSecureSystems Design System - Modern Eco-Solar Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@400;500;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    /* Core Colors - Clean, Eco, Solar */
+    --background: 0 0% 100%;
+    --foreground: 160 72% 20%; /* deep eco green */
+    
+    /* Card & Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 160 72% 20%;
+    --card-shadow: 160 25% 85%;
+    
+    /* Popover Colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 72% 20%;
+    
+    /* Primary - Eco Green */
+    --primary: 160 65% 32%;
+    --primary-light: 160 50% 45%;
+    --primary-glow: 160 65% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Solar Yellow */
+    --secondary: 45 90% 55%;
+    --secondary-light: 45 95% 65%;
+    --secondary-foreground: 0 0% 15%;
+    
+    /* Accent Colors */
+    --accent-gray: 210 15% 97%;
+    --accent-gray-foreground: 210 10% 40%;
+    --accent-blue: 205 85% 50%; /* clear sky blue */
+    --accent-blue-bright: 200 90% 60%;
+    --accent-yellow: 48 96% 55%; /* solar sun */
+    
+    /* Muted Colors */
+    --muted: 210 15% 97%;
+    --muted-foreground: 210 10% 40%;
+    
+    /* Interactive Elements */
+    --border: 210 15% 90%;
+    --input: 210 15% 90%;
+    --ring: 160 65% 32%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.9), hsl(var(--secondary) / 0.8));
+    --gradient-eco: linear-gradient(180deg, hsl(var(--accent-yellow) / 0.4), hsl(var(--primary) / 0.15));
+    
+    /* Shadows & Effects */
+    --shadow-eco: 0 10px 40px -12px hsl(var(--primary) / 0.25);
+    --shadow-card: 0 4px 20px -8px hsl(var(--card-shadow) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --shadow-button: 0 4px 15px -3px hsl(var(--primary) / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    --radius: 0.75rem;
+
+    /* Sidebar Colors */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 160 20% 20%;
+    --sidebar-primary: 160 65% 32%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 48 95% 90%;
+    --sidebar-accent-foreground: 160 20% 20%;
+    --sidebar-border: 210 15% 90%;
+    --sidebar-ring: 205 85% 50%;
+  }
+
+  /* Typography Scale */
+  :root {
+    --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Roboto Slab', 'Poppins', system-ui, sans-serif;
+  }
+  
+  /* Custom Animations & Keyframes */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-10px) rotate(1deg); }
+    66% { transform: translateY(-5px) rotate(-1deg); }
+  }
+  
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: var(--shadow-glow); }
+    50% { box-shadow: 0 0 60px hsl(var(--primary-glow) / 0.6); }
+  }
+  
+  @keyframes solar-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes tilt-hover {
+    0% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+    100% { transform: perspective(1000px) rotateX(10deg) rotateY(10deg); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-primary;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground px-8 py-4 rounded-xl font-semibold;
+    @apply shadow-[var(--shadow-button)] hover:shadow-[var(--shadow-glow)] transition-[var(--transition-smooth)];
+    @apply hover:scale-105 hover:-translate-y-1;
+  }
+  
+  .btn-enquire {
+    @apply bg-gradient-to-r from-primary to-primary-glow text-primary-foreground px-8 py-4 rounded-xl font-semibold;
+    @apply shadow-[var(--shadow-button)] hover:shadow-[var(--shadow-glow)] transition-[var(--transition-smooth)];
+    @apply hover:scale-105 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite];
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary to-secondary-light text-secondary-foreground px-6 py-3 rounded-lg font-medium;
+    @apply shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-button)] transition-[var(--transition-smooth)];
+    @apply hover:scale-105;
+  }
+  
+  /* Card Variants */
+  .card-3d {
+    @apply bg-card border border-border rounded-2xl p-6 shadow-[var(--shadow-card)];
+    @apply transition-[var(--transition-bounce)] hover:shadow-[var(--shadow-eco)];
+    @apply hover:scale-105 hover:-translate-y-2;
+    transform-style: preserve-3d;
+  }
+  
+  .card-service {
+    @apply card-3d ;
+    @apply cursor-pointer;
+  }
+  
+  /* Text Variants */
+  .text-hero {
+    @apply text-5xl md:text-7xl font-bold font-heading bg-gradient-to-r from-primary via-secondary to-accent-blue;
+    @apply bg-clip-text text-transparent leading-tight;
+  }
+  
+  .text-section-title {
+    @apply text-3xl md:text-4xl font-bold font-heading text-primary mb-6;
+  }
+  
+  .text-eco {
+    @apply text-primary font-semibold;
+  }
+  
+  .text-tech {
+    @apply text-accent-blue font-medium;
+  }
+  
+  /* Layout Utilities */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+  
+  /* Animation Utilities */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-solar-spin {
+    animation: solar-spin 20s linear infinite;
+  }
+  
+  .hover-tilt {
+    @apply transition-transform duration-300;
+  }
+  
+  .hover-tilt:hover {
+    transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.02);
+  }
+}
